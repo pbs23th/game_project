@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.android-tools/
+.env.local
+.env.*.local
+*.zip
+*.apk
+*.aab

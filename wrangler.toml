@@ -1,0 +1,8 @@
+name = "arcade-mini"
+compatibility_date = "2026-11-27"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "arcade-mini-db"
+database_id = "91b4a9b4-78b4-46f3-a00d-2537580c3f79"

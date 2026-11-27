@@ -1,0 +1,20 @@
+{
+  "name": "ARCADE MINI — 미니게임 모음",
+  "short_name": "ARCADE MINI",
+  "description": "순발력·기억력·타이밍·탐색·컨트롤 모바일 미니게임 모음",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko" data-theme="lab">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1017">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ARCADE MINI">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    <title>ARCADE MINI — 미니게임 모음</title>
+  </head>
+  <body>
+    <main class="game">
+      <header class="brand">
+        <button id="brand-home" type="button" class="brand-title" data-i18n-aria="header.homeAria" aria-label="게임 선택으로 이동">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <circle cx="17.5" cy="17.5" r="3.5"/>
+            </svg>
+          </span>
+          <strong>ARCADE MINI</strong>
+          <span class="version">v0.1.1</span>
+        </button>
+        <div class="brand-actions">
+          <button id="open-leaderboard" type="button" class="icon-btn" aria-haspopup="dialog" aria-controls="leaderboard-modal">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            <span data-i18n="header.rank">랭킹</span>
+          </button>
+          <button id="open-settings" type="button" class="icon-btn" aria-haspopup="dialog" aria-controls="settings-modal">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span data-i18n="header.settings">설정</span>
+          </button>
+          <button id="header-exit" type="button" class="icon-btn icon-btn--exit" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span data-i18n="header.exit">나가기</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. Game Hub -->
+      <section id="game-menu" class="screen">
+        <div class="hub-hero">
+          <p class="eyebrow">PLAY COLLECTION</p>
+          <h1 data-i18n="hub.title">게임 선택</h1>
+          <p class="subtitle" data-i18n="hub.subtitle">순발력 · 기억력 · 타이밍 · 탐색 · 컨트롤</p>
+        </div>
+        <div class="hub-grid">
+          <button id="select-never-press" type="button" class="game-card game-card--reflex">
+            <span class="game-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15.5 3L6 15.5h7.5L12.5 25 22 12.5h-7.5L15.5 3z"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.np.tag">순발력 · 60초</span>
+              <strong class="game-card-title">NEVER PRESS</strong>
+              <span class="game-card-desc" data-i18n="hub.np.desc">지시에 맞는 버튼을 빠르게 누르세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-np">0</strong><span data-i18n="unit.pts">점</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-memory" type="button" class="game-card game-card--memory">
+            <span class="game-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity="0.28"/>
+                <rect x="11" y="3" width="6" height="6" rx="1.2"/>
+                <rect x="19" y="3" width="6" height="6" rx="1.2"/>
+                <rect x="3" y="11" width="6" height="6" rx="1.2"/>
+                <rect x="11" y="11" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity="0.28"/>
+                <rect x="19" y="11" width="6" height="6" rx="1.2"/>
+                <rect x="3" y="19" width="6" height="6" rx="1.2"/>
+                <rect x="11" y="19" width="6" height="6" rx="1.2"/>
+                <rect x="19" y="19" width="6" height="6" rx="1.2" fill="currentColor" fill-opacity="0.28"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.memory.tag">기억력 · 3×3 / 5×5</span>
+              <strong class="game-card-title" data-i18n="hub.memory.title">기억력 게임</strong>
+              <span class="game-card-desc" data-i18n="hub.memory.desc">불이 켜진 순서를 그대로 따라 누르세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-memory">0</strong><span data-i18n="unit.cells">칸</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-timing" type="button" class="game-card game-card--reflex">
+            <span class="game-card-icon" aria-hidden="true">◎</span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.timing.tag">정밀 타이밍</span>
+              <strong class="game-card-title">TIMING STOP</strong>
+              <span class="game-card-desc" data-i18n="hub.timing.desc">목표 구간에 맞춰 멈추세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-timing">0</strong><span data-i18n="unit.times">회</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-search" type="button" class="game-card game-card--memory">
+            <span class="game-card-icon" aria-hidden="true">#</span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.search.tag">시각 탐색</span>
+              <strong class="game-card-title" data-i18n="hub.search.title">1→100 숫자 찾기</strong>
+              <span class="game-card-desc" data-i18n="hub.search.desc">숫자를 순서대로 빠르게 누르세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.searchBestPrefix">25 최단</span> <strong id="hub-best-search">—</strong></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-echo" type="button" class="game-card game-card--control">
+            <span class="game-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="18" r="3.5" opacity="0.45"/>
+                <circle cx="14" cy="13" r="3.5" opacity="0.72"/>
+                <circle cx="19" cy="9" r="4" fill="currentColor" fill-opacity="0.22"/>
+                <path d="M9 18c2-4 5-6 10-9" stroke-dasharray="2.5 2.5"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.echo.tag">컨트롤 · 시간 루프</span>
+              <strong class="game-card-title" data-i18n="hub.echo.title">과거의 나</strong>
+              <span class="game-card-desc" data-i18n="hub.echo.desc">쌓이는 내 분신을 피해 목표를 찍으세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-echo">0</strong><span data-i18n="unit.rounds">라운드</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-gravity" type="button" class="game-card game-card--control">
+            <span class="game-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14" cy="14" r="3.2" fill="currentColor"/>
+                <circle cx="14" cy="14" r="7.5" stroke-dasharray="3 2.5"/>
+                <circle cx="14" cy="14" r="11.2" opacity="0.45"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.gravity.tag">컨트롤 · 중력 물리</span>
+              <strong class="game-card-title" data-i18n="hub.gravity.title">중력 손가락</strong>
+              <span class="game-card-desc" data-i18n="hub.gravity.desc">탄알을 휘어 서로 부딪혀 터뜨리세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-gravity">0</strong><span data-i18n="unit.pts">점</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <button id="select-bounce" type="button" class="game-card game-card--control">
+            <span class="game-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 20L23 13"/>
+                <circle cx="14" cy="8" r="3.4" fill="currentColor" fill-opacity="0.28"/>
+                <path d="M14 11.4v3.4" stroke-dasharray="2 2"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-tag" data-i18n="hub.bounce.tag">컨트롤 · 스케치 물리</span>
+              <strong class="game-card-title" data-i18n="hub.bounce.title">즉석 트램펄린</strong>
+              <span class="game-card-desc" data-i18n="hub.bounce.desc">선을 그어 공을 튕겨 표적을 깨세요</span>
+            </span>
+            <span class="game-card-meta">
+              <span class="best-pill"><span data-i18n="hub.bestPrefix">최고</span> <strong id="hub-best-bounce">0</strong><span data-i18n="unit.pts">점</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+        </div>
+        <div class="hub-footer">
+          <button id="hub-theme-shortcut" type="button" class="theme-chip">
+            <span class="theme-chip-dot" aria-hidden="true"></span>
+            <span><span data-i18n="hub.themeLabel">테마:</span> <strong id="current-theme-label">실험실 아케이드</strong></span>
+            <span class="theme-chip-action" data-i18n="hub.themeChange">변경</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. NEVER PRESS Intro -->
+      <section id="intro" class="screen" hidden>
+        <div class="panel intro-panel">
+          <p class="eyebrow">REFLEX · TIME ATTACK</p>
+          <h1 data-i18n="np.title">절대 누르지 마</h1>
+          <p class="subtitle" data-i18n="np.subtitle">60초 동안 지시에 맞는 버튼을 누르세요.</p>
+          <ul class="rule-pills">
+            <li data-i18n="np.rule1">60초 제한</li>
+            <li data-i18n="np.rule2">오답 -5초</li>
+            <li data-i18n="np.rule3">3회 실수 종료</li>
+          </ul>
+          <p id="mode" class="mode-banner"></p>
+          <fieldset id="play-style" class="segmented-group">
+            <legend data-i18n="np.playStyle">플레이 모드</legend>
+            <div class="segmented">
+              <label class="segment-option">
+                <input type="radio" name="style" value="physical" checked>
+                <span data-i18n="np.style.physical">순수 피지컬</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="style" value="hybrid">
+                <span data-i18n="np.style.hybrid">피지컬 + 뇌지컬</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="best-banner">
+            <span data-i18n="common.best">최고 기록</span>
+            <strong id="best">0</strong>
+          </div>
+          <div class="cta-stack">
+            <button id="start" type="button" class="action" data-i18n="common.start">게임 시작</button>
+            <div class="secondary-row">
+              <button id="intro-menu" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+              <button id="normal-mode" type="button" class="secondary" data-i18n="np.normalMode" hidden>일반 모드</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. NEVER PRESS Play -->
+      <section id="play" class="screen screen--play" hidden>
+        <div class="hud-panel">
+          <dl class="stats">
+            <div class="stat-cell"><dt data-i18n="common.score">점수</dt><dd id="score">0</dd></div>
+            <div class="stat-cell stat-cell--time"><dt data-i18n="common.time">남은 시간</dt><dd id="time">60.00</dd></div>
+            <div class="stat-cell"><dt data-i18n="common.combo">콤보</dt><dd id="combo">0</dd></div>
+            <div class="stat-cell stat-cell--errors">
+              <dt data-i18n="common.errors">실수</dt>
+              <dd id="errors">0 / 3</dd>
+              <div id="error-dots" class="error-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </dl>
+          <div id="meter" class="meter-track" aria-hidden="true"></div>
+        </div>
+
+        <div class="prompt-stage">
+          <h1 id="prompt" aria-live="polite"></h1>
+          <p id="feedback" class="feedback" role="status"></p>
+        </div>
+
+        <div id="choices" class="choices"></div>
+      </section>
+
+      <!-- 4. NEVER PRESS Results -->
+      <section id="results" class="screen" hidden>
+        <div class="panel results-panel">
+          <p id="final-style" class="eyebrow"></p>
+          <h1 id="reason"></h1>
+          <div class="score-hero">
+            <span data-i18n="common.finalScore">최종 점수</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <button id="np-rank" type="button" class="rank-pill" hidden></button>
+          <dl class="stats stats--results">
+            <div class="stat-cell"><dt data-i18n="common.best">최고 기록</dt><dd id="final-best">0</dd></div>
+            <div class="stat-cell"><dt data-i18n="common.correct">정답</dt><dd id="final-correct">0</dd></div>
+            <div class="stat-cell"><dt data-i18n="common.errors">실수</dt><dd id="final-errors">0</dd></div>
+          </dl>
+          <div class="cta-stack">
+            <button id="retry" type="button" class="action" data-i18n="common.retry">다시 도전</button>
+            <div class="result-actions">
+              <button id="home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+              <button id="share" type="button" class="secondary" data-i18n="np.share">결과 공유</button>
+            </div>
+          </div>
+          <p id="share-status" class="status-note" role="status"></p>
+        </div>
+      </section>
+
+      <!-- 5. Memory Intro -->
+      <section id="memory-intro" class="screen" hidden>
+        <div class="panel intro-panel">
+          <p class="eyebrow">MEMORY · SEQUENCE</p>
+          <h1 data-i18n="mem.title">기억력 게임</h1>
+          <p class="subtitle" data-i18n="mem.subtitle">불이 켜진 순서를 기억하고 그대로 누르세요.</p>
+          <fieldset class="segmented-group">
+            <legend data-i18n="mem.gridLegend">칸 수</legend>
+            <div class="segmented">
+              <label class="segment-option">
+                <input type="radio" name="memory-grid" value="3" checked>
+                <span data-i18n="mem.grid3">3×3 기본</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="memory-grid" value="5">
+                <span data-i18n="mem.grid5">5×5 도전</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="best-banner">
+            <span data-i18n="common.best">최고 기록</span>
+            <strong><span id="memory-best">0</span><span data-i18n="unit.cells">칸</span></strong>
+          </div>
+          <div class="cta-stack">
+            <button id="memory-start" type="button" class="action" data-i18n="common.start">게임 시작</button>
+            <div class="secondary-row">
+              <button id="memory-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Memory Play -->
+      <section id="memory-play" class="screen screen--play" hidden>
+        <div class="memory-header">
+          <span id="memory-phase-badge" class="phase-badge" data-phase="showing" data-i18n="mem.phaseShow">관찰</span>
+          <h1 id="memory-status" tabindex="-1" aria-live="polite" data-i18n="mem.watch">보세요</h1>
+          <div class="memory-progress-bar">
+            <div id="memory-dots" class="memory-dots" aria-hidden="true"></div>
+            <p id="memory-progress" class="memory-progress-text"></p>
+          </div>
+        </div>
+        <div id="memory-board" class="memory-board"></div>
+      </section>
+
+      <!-- 7. Memory Results -->
+      <section id="memory-results" class="screen" hidden>
+        <div class="panel results-panel">
+          <p class="eyebrow">MEMORY RESULT</p>
+          <h1 data-i18n="mem.failTitle">순서가 달라요</h1>
+          <div class="memory-review">
+            <p id="memory-missed-step"></p>
+            <div id="memory-review-board" class="memory-review-board" role="img"></div>
+            <div class="memory-review-legend" aria-hidden="true">
+              <span><b data-mark="wrong">×</b> <span data-i18n="mem.wrongCell">누른 칸</span></span>
+              <span><b data-mark="right">✓</b> <span data-i18n="mem.rightCell">정답 칸</span></span>
+            </div>
+          </div>
+          <dl class="stats stats--results stats--control-results">
+            <div class="stat-cell"><dt data-i18n="mem.longest">맞힌 가장 긴 순서</dt><dd id="memory-record">0</dd></div>
+            <div class="stat-cell"><dt data-i18n="common.best">최고 기록</dt><dd id="memory-final-best">0</dd></div>
+          </dl>
+          <button id="memory-rank" type="button" class="rank-pill" hidden></button>
+          <div class="cta-stack">
+            <button id="memory-retry" type="button" class="action" data-i18n="common.retry">다시 도전</button>
+            <div class="secondary-row">
+              <button id="memory-back" type="button" class="secondary" data-i18n="mem.gridSelect">칸 수 선택</button>
+              <button id="memory-results-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TIMING STOP -->
+      <section id="timing-intro" class="screen" hidden>
+        <div class="panel intro-panel">
+          <p class="eyebrow">TIMING · PRECISION</p>
+          <h1>TIMING STOP</h1>
+          <p class="subtitle" data-i18n="timing.subtitle">바늘이 목표 구간에 들어오면 멈추기 버튼을 누르세요.</p>
+          <div class="cta-stack">
+            <button id="timing-start" type="button" class="action" data-i18n="common.start">게임 시작</button>
+            <div class="secondary-row">
+              <button id="timing-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="timing-play" class="screen screen--play" hidden>
+        <div id="timing-area" class="timing-area">
+          <span class="timing-readout"><span data-i18n="timing.streak">연속 성공</span> <strong id="timing-streak">0</strong></span>
+          <span id="timing-rail" class="timing-rail" aria-hidden="true"><span class="timing-zone"></span><span class="timing-needle"></span></span>
+          <span id="timing-judge" class="timing-judge" aria-live="polite"></span>
+          <button id="timing-tap" type="button" class="action timing-stop-button" data-i18n="timing.stop">멈추기</button>
+        </div>
+      </section>
+      <section id="timing-results" class="screen" hidden>
+        <div class="panel results-panel">
+          <p class="eyebrow">TIMING RESULT</p>
+          <h1 data-i18n="timing.resultTitle">타이밍 결과</h1>
+          <p id="timing-final-judge" class="subtitle"></p>
+          <dl class="stats stats--results stats--control-results">
+            <div class="stat-cell"><dt data-i18n="timing.streak">연속 성공</dt><dd id="timing-final"></dd></div>
+            <div class="stat-cell"><dt data-i18n="common.best">최고 기록</dt><dd id="timing-best"></dd></div>
+          </dl>
+          <button id="timing-rank" type="button" class="rank-pill" hidden></button>
+          <div class="cta-stack">
+            <button id="timing-retry" type="button" class="action" data-i18n="common.retry">다시 도전</button>
+            <div class="secondary-row">
+              <button id="timing-results-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 1→100 Speed Search -->
+      <section id="search-intro" class="screen" hidden>
+        <div class="panel intro-panel">
+          <p class="eyebrow">VISUAL SEARCH</p>
+          <h1 data-i18n="search.title">숫자 찾기</h1>
+          <p class="subtitle" data-i18n="search.subtitle">1부터 목표 숫자까지 순서대로 누르세요.</p>
+          <fieldset class="segmented-group">
+            <legend data-i18n="search.targetLegend">목표 숫자</legend>
+            <div class="segmented segmented--3">
+              <label class="segment-option"><input type="radio" name="search-target" value="25" checked><span>25</span></label>
+              <label class="segment-option"><input type="radio" name="search-target" value="50"><span>50</span></label>
+              <label class="segment-option"><input type="radio" name="search-target" value="100"><span>100</span></label>
+            </div>
+          </fieldset>
+          <div class="best-banner"><span data-i18n="common.bestTime">최단 기록</span><strong id="search-intro-best">—</strong></div>
+          <div class="cta-stack">
+            <button id="search-start" type="button" class="action" data-i18n="common.start">게임 시작</button>
+            <div class="secondary-row">
+              <button id="search-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="search-play" class="screen screen--play" hidden>
+        <div class="memory-header">
+          <h1><span data-i18n="search.next">다음 숫자</span> <strong id="search-next">1</strong></h1>
+          <p id="search-clock" class="memory-progress-text">0.00</p>
+        </div>
+        <div id="search-board" class="memory-board search-board" data-size="5"></div>
+      </section>
+      <section id="search-results" class="screen" hidden>
+        <div class="panel results-panel">
+          <p class="eyebrow">SEARCH RESULT</p>
+          <h1 id="search-result-title">25</h1>
+          <dl class="stats stats--results stats--control-results">
+            <div class="stat-cell"><dt data-i18n="search.elapsed">완료 시간</dt><dd id="search-final"></dd></div>
+            <div class="stat-cell"><dt data-i18n="common.bestTime">최단 기록</dt><dd id="search-best"></dd></div>
+          </dl>
+          <button id="search-rank" type="button" class="rank-pill" hidden></button>
+          <div class="cta-stack">
+            <button id="search-retry" type="button" class="action" data-i18n="common.retry">다시 도전</button>
+            <div class="secondary-row">
+              <button id="search-results-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Control Games Shared Screens -->
+      <section id="control-intro" class="screen" hidden>
+        <div class="panel intro-panel">
+          <p id="control-eyebrow" class="eyebrow">CONTROL</p>
+          <h1 id="control-title"></h1>
+          <p id="control-subtitle" class="subtitle"></p>
+          <ul id="control-rules" class="rule-pills"></ul>
+          <div class="best-banner">
+            <span data-i18n="common.best">최고 기록</span>
+            <strong id="control-intro-best">0</strong>
+          </div>
+          <div class="cta-stack">
+            <button id="control-start" type="button" class="action" data-i18n="common.start">게임 시작</button>
+            <div class="secondary-row">
+              <button id="control-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="control-play" class="screen screen--play screen--control" hidden>
+        <div class="hud-panel control-hud">
+          <dl class="stats stats--control">
+            <div class="stat-cell"><dt id="control-stat1-label"></dt><dd id="control-stat1-value">0</dd></div>
+            <div class="stat-cell"><dt id="control-stat2-label"></dt><dd id="control-stat2-value">0.0</dd></div>
+            <div class="stat-cell"><dt id="control-stat3-label"></dt><dd id="control-stat3-value">0</dd></div>
+          </dl>
+        </div>
+        <div class="control-stage">
+          <canvas id="control-canvas" class="control-canvas"></canvas>
+          <p id="control-hint" class="control-hint" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="control-results" class="screen" hidden>
+        <div class="panel results-panel">
+          <p id="control-result-eyebrow" class="eyebrow">CONTROL RESULT</p>
+          <h1 id="control-result-title"></h1>
+          <p id="control-result-reason" class="subtitle"></p>
+          <div class="score-hero">
+            <span id="control-hero-label"></span>
+            <strong id="control-hero-value">0</strong>
+          </div>
+          <button id="control-rank" type="button" class="rank-pill" hidden></button>
+          <dl class="stats stats--results stats--control-results">
+            <div class="stat-cell"><dt data-i18n="common.best">최고 기록</dt><dd id="control-final-best">0</dd></div>
+            <div class="stat-cell"><dt id="control-extra-label"></dt><dd id="control-extra-value">0</dd></div>
+          </dl>
+          <div class="cta-stack">
+            <button id="control-retry" type="button" class="action" data-i18n="common.retry">다시 도전</button>
+            <div class="secondary-row">
+              <button id="control-results-home" type="button" class="secondary" data-i18n="common.menu">게임 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Settings Modal / Mobile Bottom Sheet -->
+    <div id="settings-backdrop" class="modal-backdrop" hidden>
+      <section id="settings-modal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="sheet-handle" aria-hidden="true"><span></span></div>
+        <header class="modal-header">
+          <h2 id="settings-title" data-i18n="settings.title">설정</h2>
+          <button id="close-settings" type="button" class="icon-btn icon-btn--close" data-i18n-aria="common.close" aria-label="닫기">✕</button>
+        </header>
+
+        <div class="modal-body">
+          <div class="settings-section">
+            <h3 class="settings-heading" data-i18n="settings.language">언어 / Language</h3>
+            <div class="lang-picker" role="radiogroup" aria-label="Language">
+              <label class="lang-option">
+                <input type="radio" name="lang" value="ko" checked>
+                <span>한국어</span>
+              </label>
+              <label class="lang-option">
+                <input type="radio" name="lang" value="en">
+                <span>English</span>
+              </label>
+              <label class="lang-option">
+                <input type="radio" name="lang" value="ja">
+                <span>日本語</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading" data-i18n="settings.theme">디자인 테마</h3>
+            <div id="theme-picker" class="theme-picker" role="radiogroup">
+              <label class="theme-option" data-theme-preview="lab">
+                <input type="radio" name="theme" value="lab" checked>
+                <span class="theme-swatches" aria-hidden="true">
+                  <i style="background:#0b1017"></i>
+                  <i style="background:#5bf0c4"></i>
+                  <i style="background:#4d9cff"></i>
+                  <i style="background:#ff5f73"></i>
+                </span>
+                <span class="theme-meta">
+                  <strong data-i18n="theme.lab.name">실험실 아케이드</strong>
+                  <small data-i18n="theme.lab.tagline">다크 · 네온 글로우</small>
+                </span>
+                <span class="theme-check" aria-hidden="true">✓</span>
+              </label>
+
+              <label class="theme-option" data-theme-preview="tactile">
+                <input type="radio" name="theme" value="tactile">
+                <span class="theme-swatches" aria-hidden="true">
+                  <i style="background:#1e2433"></i>
+                  <i style="background:#ff6e57"></i>
+                  <i style="background:#4cc9f0"></i>
+                  <i style="background:#5be3a9"></i>
+                </span>
+                <span class="theme-meta">
+                  <strong data-i18n="theme.tactile.name">택타일 아케이드</strong>
+                  <small data-i18n="theme.tactile.tagline">입체 · 3D 물리 버튼</small>
+                </span>
+                <span class="theme-check" aria-hidden="true">✓</span>
+              </label>
+
+              <label class="theme-option" data-theme-preview="minimal">
+                <input type="radio" name="theme" value="minimal">
+                <span class="theme-swatches" aria-hidden="true">
+                  <i style="background:#f6f5f0"></i>
+                  <i style="background:#181b20"></i>
+                  <i style="background:#2b7a62"></i>
+                  <i style="background:#d25342"></i>
+                </span>
+                <span class="theme-meta">
+                  <strong data-i18n="theme.minimal.name">모던 미니멀</strong>
+                  <small data-i18n="theme.minimal.tagline">라이트 · 에디토리얼 카드</small>
+                </span>
+                <span class="theme-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading" data-i18n="settings.env">플레이 환경</h3>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span data-i18n="settings.sound">효과음</span>
+                <input id="sound" type="checkbox" class="toggle-input">
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="settings.vibration">진동</span>
+                <input id="vibration" type="checkbox" class="toggle-input">
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="settings.reducedMotion">동작 줄이기</span>
+                <input id="reducedMotion" type="checkbox" class="toggle-input">
+              </label>
+            </div>
+          </div>
+
+          <div id="gpgs-section" class="settings-section" hidden>
+            <h3 class="settings-heading">Google Play Games</h3>
+            <div class="export-row">
+              <button id="open-leaderboards" type="button" class="secondary" data-i18n="settings.openLeaderboards">랭킹 보기</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading" data-i18n="settings.export">테스트 기록 내보내기</h3>
+            <p class="settings-note" data-i18n="settings.exportNote">기록은 이 브라우저에 저장됩니다. 저장 데이터를 지우면 기록도 사라집니다.</p>
+            <div class="export-row">
+              <button id="export-json" type="button" class="secondary" data-i18n="settings.exportJson">JSON 저장</button>
+              <button id="export-csv" type="button" class="secondary" data-i18n="settings.exportCsv">CSV 저장</button>
+            </div>
+            <p id="export-status" class="status-note" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Web Leaderboard Bottom Sheet / Modal -->
+    <div id="leaderboard-backdrop" class="modal-backdrop" hidden>
+      <section id="leaderboard-modal" class="modal-card modal-card--leaderboard" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
+        <div class="sheet-handle" aria-hidden="true"><span></span></div>
+        <header class="modal-header">
+          <h2 id="leaderboard-title" data-i18n="lb.title">랭킹 · TOP 50</h2>
+          <button id="close-leaderboard" type="button" class="icon-btn icon-btn--close" data-i18n-aria="common.close" aria-label="닫기">✕</button>
+        </header>
+        <div class="modal-body lb-body">
+          <form id="nickname-form" class="lb-nickname-form">
+            <label for="nickname-input" class="settings-heading" data-i18n="lb.nickname">내 닉네임</label>
+            <div class="lb-nickname-row">
+              <input id="nickname-input" type="text" minlength="2" maxlength="12" data-i18n-placeholder="lb.nicknamePlaceholder" placeholder="2~12글자 닉네임" autocomplete="nickname">
+              <button type="submit" class="secondary lb-save-btn" data-i18n="common.save">저장</button>
+            </div>
+            <p id="nickname-status" class="status-note" role="status"></p>
+          </form>
+
+          <div id="leaderboard-tabs" class="lb-tabs" role="group"></div>
+          <p id="leaderboard-mine" class="lb-mine"></p>
+          <p id="leaderboard-status" class="lb-status" role="status"></p>
+          <ol id="leaderboard-list" class="lb-list"></ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- First-Boot Language & Nickname Prompt -->
+    <div id="welcome-backdrop" class="modal-backdrop" hidden>
+      <section id="welcome-modal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="sheet-handle" aria-hidden="true"><span></span></div>
+        <div class="modal-body welcome-body">
+          <p class="eyebrow">WELCOME · ARCADE MINI</p>
+          <h2 id="welcome-title" data-i18n="welcome.title">언어 · 닉네임 설정</h2>
+          <div class="lang-picker" role="radiogroup" aria-label="Language">
+            <label class="lang-option">
+              <input type="radio" name="welcome-lang" value="ko" checked>
+              <span>한국어</span>
+            </label>
+            <label class="lang-option">
+              <input type="radio" name="welcome-lang" value="en">
+              <span>English</span>
+            </label>
+            <label class="lang-option">
+              <input type="radio" name="welcome-lang" value="ja">
+              <span>日本語</span>
+            </label>
+          </div>
+          <p class="subtitle" data-i18n="welcome.subtitle">로그인 없이 바로 플레이하고 랭킹에 기록을 남길 수 있어요. 언제든 설정에서 바꿀 수 있습니다.</p>
+          <form id="welcome-form" class="welcome-form">
+            <input id="welcome-input" type="text" minlength="2" maxlength="12" data-i18n-placeholder="welcome.placeholder" placeholder="2~12글자 닉네임 입력" autocomplete="nickname">
+            <p id="welcome-error" class="status-note" role="status"></p>
+            <button type="submit" class="action" data-i18n="welcome.start">이 설정으로 시작</button>
+            <button id="welcome-skip" type="button" class="secondary" data-i18n="welcome.skip">닉네임 나중에 정하기</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
